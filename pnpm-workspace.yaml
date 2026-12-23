@@ -3,3 +3,7 @@ allowBuilds:
   '@swc/core': true
   core-js: true
   esbuild: true
+
+overrides:
+  # Stencil still requests parser v5, whose dependency tree uses affected domutils 3.x.
+  '@stencil/react-output-target@1.9.0>html-react-parser': 6.1.13
