@@ -11,57 +11,45 @@ import {
 import {
   scan,
   Format,
-  checkPermissions,
   requestPermissions,
   cancel,
 } from '@tauri-apps/plugin-barcode-scanner';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const BarCodeScannerPage: React.FC = () => {
-  const [hasPermissions, setHasPermissions] = useState(false);
-
-  const [scannedData, setScannedData] = useState<string | null>();
+  const [isScanning, setIsScanning] = useState(false);
+  const [scannedData, setScannedData] = useState('');
 
   async function openScanner(): Promise<void> {
-    // `windowed: true` actually sets the webview to transparent
-    // instead of opening a separate view for the camera
-    // make sure your user interface is ready to show what is underneath with a transparent element
-    if (!hasPermissions) {
-      await requestPermission();
-    }
-    if (hasPermissions) {
-      setTimeout(() => {
-        cancel();
-        setScannedData('No data found. Try again.');
+    setIsScanning(true);
+    setScannedData('');
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    let timedOut = false;
+
+    try {
+      if ((await requestPermissions()) !== 'granted') {
+        setScannedData('Camera permission is required to scan a QR code.');
+        return;
+      }
+
+      timeout = setTimeout(() => {
+        timedOut = true;
+        void cancel().catch(console.error);
       }, 15000);
       const data = await scan({ windowed: false, formats: [Format.QRCode] });
-
       setScannedData(data.content);
-    }
-  }
-
-  async function requestPermission(): Promise<boolean> {
-    const newPermissionState = await requestPermissions();
-    if (newPermissionState === 'granted') {
-      setHasPermissions(true);
-      return true;
-    } else {
-      setHasPermissions(false);
-      return false;
-    }
-  }
-
-  useEffect(() => {
-    const checkPermissionState = async (): Promise<void> => {
-      const permissionState = await checkPermissions();
-      if (permissionState === 'granted') {
-        setHasPermissions(true);
+    } catch (error) {
+      if (timedOut) {
+        setScannedData('No data found. Try again.');
       } else {
-        requestPermission();
+        console.error(error);
+        setScannedData('Could not open the scanner. Try again.');
       }
-    };
-    checkPermissionState();
-  }, []);
+    } finally {
+      clearTimeout(timeout);
+      setIsScanning(false);
+    }
+  }
 
   return (
     <IonPage className='about-page'>
@@ -81,7 +69,7 @@ const BarCodeScannerPage: React.FC = () => {
         </IonHeader>
 
         <p className='ion-text-center ion-padding'>
-          <IonButton expand='full' onClick={() => openScanner()}>
+          <IonButton expand='full' disabled={isScanning} onClick={openScanner}>
             Open Scanner
           </IonButton>
         </p>
@@ -101,7 +89,7 @@ const BarCodeScannerPage: React.FC = () => {
         <p className='ion-text-center ion-padding'>
           <IonButton
             expand='full'
-            disabled={scannedData ? false : true}
+            disabled={!scannedData || isScanning}
             onClick={() => setScannedData('')}
           >
             Clear

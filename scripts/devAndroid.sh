@@ -1,8 +1,7 @@
-# Adjust paths for Android development
-export ANDROID_HOME=/Users/ricar/Library/Android/sdk
-export PATH=$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$PATH
-export NDK_HOME=/Users/ricar/Library/Android/sdk/ndk/27.0.11902837/
-export PATH="$PATH:$NDK_HOME"
+#!/bin/sh
 
-# Adjust device Id
-pnpm tauri android dev Pixel_6_API_32
+export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+export NDK_HOME="${NDK_HOME:-$ANDROID_HOME/ndk/27.0.11902837}"
+export PATH="$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$PATH:$NDK_HOME"
+
+exec pnpm exec tauri android dev "$@"

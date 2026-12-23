@@ -1,4 +1,9 @@
 import { IonCol, IonGrid, IonImg, IonRow, IonText } from '@ionic/react';
+import tauronicLogo from '../../assets/img/tauronic_logo.png';
+import tauriLogo from '../../assets/img/tauri.svg';
+import ionicLogo from '../../assets/img/ionic.svg';
+import reactLogo from '../../assets/img/react.svg';
+import viteLogo from '../../assets/img/vite.svg';
 import './Welcome.scss';
 
 const Welcome: React.FC = () => (
@@ -9,7 +14,7 @@ const Welcome: React.FC = () => (
           <h2>Welcome to Tauronic!</h2>
         </IonText>
         <IonImg
-          src='/src/assets/img/tauronic_logo.png'
+          src={tauronicLogo}
           alt='Tauronic logo'
           className='tauronic-logo'
         />
@@ -19,7 +24,7 @@ const Welcome: React.FC = () => (
       <IonCol className='ion-justify-content-center'>
         <a href='https://tauri.app' target='_blank' rel='noreferrer noopener'>
           <img
-            src='/src/assets/img/tauri.svg'
+            src={tauriLogo}
             className='logo tauri'
             alt='Tauri logo'
           />
@@ -33,7 +38,7 @@ const Welcome: React.FC = () => (
           rel='noreferrer noopener'
         >
           <img
-            src='/src/assets/img/ionic.svg'
+            src={ionicLogo}
             className='logo ionic'
             alt='Ionic logo'
           />
@@ -43,7 +48,7 @@ const Welcome: React.FC = () => (
       <IonCol className='ion-justify-content-center'>
         <a href='https://reactjs.org' target='_blank' rel='noreferrer noopener'>
           <img
-            src='/src/assets/img/react.svg'
+            src={reactLogo}
             className='logo react'
             alt='React logo'
           />
@@ -53,7 +58,7 @@ const Welcome: React.FC = () => (
       <IonCol className='ion-justify-content-center'>
         <a href='https://vitejs.dev' target='_blank' rel='noreferrer noopener'>
           <img
-            src='/src/assets/img/vite.svg'
+            src={viteLogo}
             className='logo vite'
             alt='Vite logo'
           />
