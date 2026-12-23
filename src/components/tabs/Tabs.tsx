@@ -6,7 +6,7 @@ import {
   IonIcon,
   IonLabel,
 } from '@ionic/react';
-import { Route, Redirect } from 'react-router';
+import { Navigate, Route } from 'react-router';
 import { home, flask, extensionPuzzle, colorFilter } from 'ionicons/icons';
 import { RouteName } from '@utils/RouteName';
 import WelcomePage from '@pages/WelcomePage';
@@ -20,24 +20,12 @@ import BarCodeScannerPage from '@pages/integrations/BarCodeScannerPage';
 const Tabs: React.FC = () => (
   <IonTabs>
     <IonRouterOutlet>
-      <Route exact path={RouteName.WELCOME}>
-        <WelcomePage />
-      </Route>
-      <Route exact path={RouteName.UI_COMPONENTS}>
-        <UIComponentsPage />
-      </Route>
-      <Route exact path={RouteName.INTEGRATIONS}>
-        <IntegrationsPage />
-      </Route>
-      <Route exact path={RouteName.ABOUT}>
-        <AboutPage />
-      </Route>
-      <Route exact path='/tabs/integrations/barcode-scanner'>
-        <BarCodeScannerPage />
-      </Route>
-      <Route exact path='/'>
-        <Redirect to={RouteName.WELCOME} />
-      </Route>
+      <Route path={RouteName.WELCOME} element={<WelcomePage />} />
+      <Route path={RouteName.UI_COMPONENTS} element={<UIComponentsPage />} />
+      <Route path={RouteName.INTEGRATIONS} element={<IntegrationsPage />} />
+      <Route path={RouteName.ABOUT} element={<AboutPage />} />
+      <Route path='/tabs/integrations/barcode-scanner' element={<BarCodeScannerPage />} />
+      <Route path='/' element={<Navigate to={RouteName.WELCOME} replace />} />
     </IonRouterOutlet>
     <IonTabBar slot='bottom'>
       <IonTabButton tab='tab1' href={RouteName.WELCOME}>

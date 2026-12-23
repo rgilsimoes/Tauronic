@@ -40,11 +40,11 @@ Clone / Fork this template. You may consider using degit:
   npx degit https://github.com/rgilsimoes/tauronic my-project-name
 ```
 
-You can the build the project using `pnpm` (or you can switch to another package manager if you prefer):
+Use pnpm 12 with Node.js 22.22.2+, 24.15+, or 26+.
 
 ```bash
   cd my-project-name
-  pnpm install my-project-name
+  pnpm install
 ```
 
 You can start a dev server solely for web development by using the `ionic:` prefixed commands:
@@ -60,7 +60,7 @@ If you prefer to develop native, you can launch Tauri for iOS, Android, or your 
   pnpm tauri:dev
 ```
 
-> NOTE: Make sure to adjust the environment settings in `scripts/devIos.sh` or `scripts/devAndroid.sh` accordingly!
+> Adjust the environment settings in `scripts/devIos.sh` or `scripts/devAndroid.sh` for your machine. The Android build uses SDK 36. The iOS app requires iOS 15 or later.
 
 ## Tech Stack
 

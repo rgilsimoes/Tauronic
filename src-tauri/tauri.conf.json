@@ -1,6 +1,6 @@
 {
   "productName": "Tauronic",
-  "version": "0.0.0",
+  "version": "0.2.1",
   "identifier": "com.tauronic.kit",
   "build": {
     "beforeDevCommand": "pnpm ionic:dev",
@@ -23,6 +23,9 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "iOS": {
+      "minimumSystemVersion": "15.0"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

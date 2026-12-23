@@ -1,3 +1,5 @@
-onlyBuiltDependencies:
-  - core-js
-  - esbuild
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  core-js: true
+  esbuild: true
