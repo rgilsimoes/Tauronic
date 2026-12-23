@@ -36,13 +36,6 @@ export default defineConfig((env) => ({
     port: 1420,
     strictPort: true,
     host: mobile ? '0.0.0.0' : false,
-    hmr: mobile
-      ? {
-          protocol: 'ws',
-          host: '192.168.1.85',
-          port: 1421,
-        }
-      : undefined,
     watch: {
       // 3. tell vite to ignore watching `src-tauri`
       ignored: ['**/src-tauri/**'],
