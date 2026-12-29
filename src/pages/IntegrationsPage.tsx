@@ -10,6 +10,7 @@ import {
   IonToolbar,
 } from '@ionic/react';
 import { supportsLocalSettings } from '@services/localSettings';
+import { supportsOpenFile } from '@services/openFile';
 import { RouteName } from '@utils/RouteName';
 import './IntegrationsPage.scss';
 
@@ -36,6 +37,11 @@ const IntegrationsPage: React.FC = () => (
         {supportsLocalSettings() && (
           <IonItem detail routerLink={RouteName.LOCAL_SETTINGS}>
             Local Settings
+          </IonItem>
+        )}
+        {supportsOpenFile() && (
+          <IonItem detail routerLink={RouteName.OPEN_FILE}>
+            Open File
           </IonItem>
         )}
       </IonList>

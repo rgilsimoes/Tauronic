@@ -17,6 +17,7 @@ import AboutPage from '@pages/AboutPage';
 import './Tabs.scss';
 import BarCodeScannerPage from '@pages/integrations/BarCodeScannerPage';
 import LocalSettingsPage from '@pages/integrations/LocalSettingsPage';
+import OpenFilePage from '@pages/integrations/OpenFilePage';
 
 const Tabs: React.FC = () => (
   <IonTabs>
@@ -27,6 +28,7 @@ const Tabs: React.FC = () => (
       <Route path={RouteName.ABOUT} element={<AboutPage />} />
       <Route path='/tabs/integrations/barcode-scanner' element={<BarCodeScannerPage />} />
       <Route path={RouteName.LOCAL_SETTINGS} element={<LocalSettingsPage />} />
+      <Route path={RouteName.OPEN_FILE} element={<OpenFilePage />} />
       <Route path='/' element={<Navigate to={RouteName.WELCOME} replace />} />
     </IonRouterOutlet>
     <IonTabBar slot='bottom'>
