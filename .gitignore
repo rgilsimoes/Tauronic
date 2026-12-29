@@ -30,6 +30,7 @@ dist-ssr
 .env.production.local
 /.nx
 /.nx/cache
+/.zvec-grep
 
 # Optional eslint cache
 .eslintcache
