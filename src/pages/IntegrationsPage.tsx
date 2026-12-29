@@ -9,6 +9,8 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
+import { supportsLocalSettings } from '@services/localSettings';
+import { RouteName } from '@utils/RouteName';
 import './IntegrationsPage.scss';
 
 const IntegrationsPage: React.FC = () => (
@@ -31,6 +33,11 @@ const IntegrationsPage: React.FC = () => (
         <IonItem detail routerLink='/tabs/integrations/barcode-scanner'>
           BarCode Scanner Plugin
         </IonItem>
+        {supportsLocalSettings() && (
+          <IonItem detail routerLink={RouteName.LOCAL_SETTINGS}>
+            Local Settings
+          </IonItem>
+        )}
       </IonList>
     </IonContent>
     <IonFooter>

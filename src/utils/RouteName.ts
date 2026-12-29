@@ -5,5 +5,6 @@ export const RouteName = {
   WELCOME: '/tabs/welcome',
   UI_COMPONENTS: '/tabs/ui-components',
   INTEGRATIONS: '/tabs/integrations',
+  LOCAL_SETTINGS: '/tabs/integrations/local-settings',
   ABOUT: '/tabs/about',
 };
