@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "notifications",
+  "windows": ["main"],
+  "platforms": ["android"],
+  "permissions": ["notification:allow-is-permission-granted"]
+}

@@ -1,3 +1,7 @@
+#[cfg(target_os = "android")]
+mod notifications;
+#[cfg(target_os = "android")]
+use notifications::send_demo_notification;
 #[cfg(target_os = "macos")]
 mod open_file;
 #[cfg(target_os = "macos")]
@@ -13,12 +17,15 @@ fn greet(name: &str) -> String {
 pub fn run() {
     let builder = tauri::Builder::default();
     #[cfg(target_os = "android")]
-    let builder = builder.plugin(tauri_plugin_barcode_scanner::init());
+    let builder = builder
+        .plugin(tauri_plugin_barcode_scanner::init())
+        .plugin(tauri_plugin_notification::init())
+        .invoke_handler(tauri::generate_handler![greet, send_demo_notification]);
     #[cfg(target_os = "macos")]
     let builder = builder
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![greet, pick_text_file]);
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(any(target_os = "android", target_os = "macos")))]
     let builder = builder.invoke_handler(tauri::generate_handler![greet]);
 
     builder

@@ -11,6 +11,7 @@ import {
 } from '@ionic/react';
 import { supportsLocalSettings } from '@services/localSettings';
 import { supportsOpenFile } from '@services/openFile';
+import { supportsNotifications } from '@services/notifications';
 import { RouteName } from '@utils/RouteName';
 import './IntegrationsPage.scss';
 
@@ -42,6 +43,11 @@ const IntegrationsPage: React.FC = () => (
         {supportsOpenFile() && (
           <IonItem detail routerLink={RouteName.OPEN_FILE}>
             Open File
+          </IonItem>
+        )}
+        {supportsNotifications() && (
+          <IonItem detail routerLink={RouteName.NOTIFICATIONS}>
+            Notifications
           </IonItem>
         )}
       </IonList>
