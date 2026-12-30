@@ -4,11 +4,13 @@ import {
   IonHeader,
   IonItem,
   IonList,
+  IonNote,
   IonPage,
   IonText,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
+import { supportsBarcodeScanner } from '@services/barcodeScanner';
 import { supportsLocalSettings } from '@services/localSettings';
 import { supportsOpenFile } from '@services/openFile';
 import { supportsNotifications } from '@services/notifications';
@@ -32,9 +34,12 @@ const IntegrationsPage: React.FC = () => (
         <h2>Native Tauri Integrations</h2>
       </IonText>
       <IonList>
-        <IonItem detail routerLink='/tabs/integrations/barcode-scanner'>
-          BarCode Scanner Plugin
-        </IonItem>
+        {supportsBarcodeScanner() && (
+          <IonItem detail routerLink={RouteName.BARCODE_SCANNER}>
+            Barcode Scanner
+            <IonNote slot='end'>Android</IonNote>
+          </IonItem>
+        )}
         {supportsLocalSettings() && (
           <IonItem detail routerLink={RouteName.LOCAL_SETTINGS}>
             Local Settings

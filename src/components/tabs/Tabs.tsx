@@ -27,7 +27,7 @@ const Tabs: React.FC = () => (
       <Route path={RouteName.UI_COMPONENTS} element={<UIComponentsPage />} />
       <Route path={RouteName.INTEGRATIONS} element={<IntegrationsPage />} />
       <Route path={RouteName.ABOUT} element={<AboutPage />} />
-      <Route path='/tabs/integrations/barcode-scanner' element={<BarCodeScannerPage />} />
+      <Route path={RouteName.BARCODE_SCANNER} element={<BarCodeScannerPage />} />
       <Route path={RouteName.LOCAL_SETTINGS} element={<LocalSettingsPage />} />
       <Route path={RouteName.OPEN_FILE} element={<OpenFilePage />} />
       <Route path={RouteName.NOTIFICATIONS} element={<NotificationsPage />} />

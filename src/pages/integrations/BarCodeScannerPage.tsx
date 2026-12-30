@@ -14,6 +14,8 @@ import {
   requestPermissions,
   cancel,
 } from '@tauri-apps/plugin-barcode-scanner';
+import { supportsBarcodeScanner } from '@services/barcodeScanner';
+import { RouteName } from '@utils/RouteName';
 import { useState } from 'react';
 
 const BarCodeScannerPage: React.FC = () => {
@@ -56,45 +58,51 @@ const BarCodeScannerPage: React.FC = () => {
       <IonHeader style={{ zIndex: 1000 }}>
         <IonToolbar>
           <IonButtons slot='start'>
-            <IonBackButton defaultHref='/tabs/integrations' />
+            <IonBackButton defaultHref={RouteName.INTEGRATIONS} />
           </IonButtons>
-          <IonTitle>Bar Code Scanner</IonTitle>
+          <IonTitle>Barcode Scanner</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
         <IonHeader collapse='condense'>
           <IonToolbar>
-            <IonTitle size='large'>Bar Code Scanner</IonTitle>
+            <IonTitle size='large'>Barcode Scanner</IonTitle>
           </IonToolbar>
         </IonHeader>
 
-        <p className='ion-text-center ion-padding'>
-          <IonButton expand='full' disabled={isScanning} onClick={openScanner}>
-            Open Scanner
-          </IonButton>
-        </p>
-        <div
-          style={{
-            width: '70%',
-            margin: 'auto',
-            height: '50%',
-            border: '3px solid black',
-            borderRadius: '10px',
-            background: 'transparent',
-            display: 'flex',
-          }}
-        >
-          <div style={{ margin: 'auto' }}>{scannedData}</div>
-        </div>
-        <p className='ion-text-center ion-padding'>
-          <IonButton
-            expand='full'
-            disabled={!scannedData || isScanning}
-            onClick={() => setScannedData('')}
-          >
-            Clear
-          </IonButton>
-        </p>
+        {supportsBarcodeScanner() ? (
+          <>
+            <p className='ion-text-center ion-padding'>
+              <IonButton expand='full' disabled={isScanning} onClick={openScanner}>
+                Open Scanner
+              </IonButton>
+            </p>
+            <div
+              style={{
+                width: '70%',
+                margin: 'auto',
+                height: '50%',
+                border: '3px solid black',
+                borderRadius: '10px',
+                background: 'transparent',
+                display: 'flex',
+              }}
+            >
+              <div style={{ margin: 'auto' }}>{scannedData}</div>
+            </div>
+            <p className='ion-text-center ion-padding'>
+              <IonButton
+                expand='full'
+                disabled={!scannedData || isScanning}
+                onClick={() => setScannedData('')}
+              >
+                Clear
+              </IonButton>
+            </p>
+          </>
+        ) : (
+          <p className='ion-padding'>Barcode Scanner is unavailable on this platform.</p>
+        )}
       </IonContent>
     </IonPage>
   );

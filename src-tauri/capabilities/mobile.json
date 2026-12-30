@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/mobile-schema.json",
   "identifier": "mobile-capability",
   "windows": ["main"],
-  "platforms": ["iOS", "android"],
+  "platforms": ["android"],
   "permissions": [
     "barcode-scanner:default",
     "barcode-scanner:allow-scan",
